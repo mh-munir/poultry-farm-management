@@ -11,7 +11,7 @@ import { getDictionary } from '@/i18n';
 type InvoiceDisplaySettings = {
   hideFeedUnitPrice?: boolean;
   hideFeedLineTotal?: boolean;
-  hideInvoiceTotal?: boolean;
+  hideFeedInvoiceTotal?: boolean;
 };
 
 function numberValue(value: unknown) {
@@ -27,7 +27,7 @@ function parseInvoiceDisplaySettings(value: unknown): InvoiceDisplaySettings {
   return {
     hideFeedUnitPrice: Boolean(source.hideFeedUnitPrice),
     hideFeedLineTotal: Boolean(source.hideFeedLineTotal),
-    hideInvoiceTotal: Boolean(source.hideInvoiceTotal)
+    hideFeedInvoiceTotal: Boolean(source.hideFeedInvoiceTotal ?? source.hideInvoiceTotal)
   };
 }
 

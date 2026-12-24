@@ -9,6 +9,7 @@ type InvoiceSettings = {
   footer?: string
   hideFeedUnitPrice?: boolean
   hideFeedLineTotal?: boolean
+  hideFeedInvoiceTotal?: boolean
   hideInvoiceTotal?: boolean
 }
 
@@ -18,7 +19,7 @@ export default function InvoiceSettingsClient() {
   const [footer, setFooter] = useState('')
   const [hideFeedUnitPrice, setHideFeedUnitPrice] = useState(false)
   const [hideFeedLineTotal, setHideFeedLineTotal] = useState(false)
-  const [hideInvoiceTotal, setHideInvoiceTotal] = useState(false)
+  const [hideFeedInvoiceTotal, setHideFeedInvoiceTotal] = useState(false)
   const [saving, setSaving] = useState(false)
   const { success } = useToast()
 
@@ -31,7 +32,7 @@ export default function InvoiceSettingsClient() {
           setFooter(value.footer ?? '')
           setHideFeedUnitPrice(Boolean(value.hideFeedUnitPrice))
           setHideFeedLineTotal(Boolean(value.hideFeedLineTotal))
-          setHideInvoiceTotal(Boolean(value.hideInvoiceTotal))
+          setHideFeedInvoiceTotal(Boolean(value.hideFeedInvoiceTotal ?? value.hideInvoiceTotal))
           return
         }
       } catch {}
@@ -44,7 +45,7 @@ export default function InvoiceSettingsClient() {
           setFooter(obj.footer ?? '')
           setHideFeedUnitPrice(Boolean(obj.hideFeedUnitPrice))
           setHideFeedLineTotal(Boolean(obj.hideFeedLineTotal))
-          setHideInvoiceTotal(Boolean(obj.hideInvoiceTotal))
+          setHideFeedInvoiceTotal(Boolean(obj.hideFeedInvoiceTotal ?? obj.hideInvoiceTotal))
         }
       } catch {}
     }
@@ -54,7 +55,7 @@ export default function InvoiceSettingsClient() {
 
   async function save() {
     setSaving(true)
-    const value: InvoiceSettings = { prefix, footer, hideFeedUnitPrice, hideFeedLineTotal, hideInvoiceTotal }
+    const value: InvoiceSettings = { prefix, footer, hideFeedUnitPrice, hideFeedLineTotal, hideFeedInvoiceTotal }
     const ok = await saveSetting('invoice_settings', value).catch(() => false)
     if (ok) {
       success(dict.settings.invoiceSavedServer)
@@ -105,14 +106,14 @@ export default function InvoiceSettingsClient() {
         </div>
 
         <div className="mb-4 rounded-lg border bg-slate-50 p-4">
-          <h3 className="mb-3 text-sm font-semibold">{dict.settings.invoiceSummaryDisplay}</h3>
+          <h3 className="mb-3 text-sm font-semibold">{dict.settings.feedInvoiceSummaryDisplay}</h3>
           <label className="flex items-center gap-2 text-sm">
             <input
               type="checkbox"
-              checked={hideInvoiceTotal}
-              onChange={(e) => setHideInvoiceTotal(e.target.checked)}
+              checked={hideFeedInvoiceTotal}
+              onChange={(e) => setHideFeedInvoiceTotal(e.target.checked)}
             />
-            {dict.settings.hideInvoiceTotal}
+            {dict.settings.hideFeedInvoiceTotal}
           </label>
         </div>
 

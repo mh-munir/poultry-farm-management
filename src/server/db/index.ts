@@ -19,6 +19,10 @@ function getRuntimeDatabaseUrl(databaseUrl: string) {
       url.searchParams.set('pgbouncer', 'true');
     }
 
+    if (isSupabasePooler) {
+      url.searchParams.set('sslmode', 'no-verify');
+    }
+
     return url.toString();
   } catch {
     return databaseUrl;
