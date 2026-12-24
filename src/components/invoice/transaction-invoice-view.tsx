@@ -54,14 +54,14 @@ const english = {
   invoice: 'INVOICE', invoiceTo: 'Invoice to:', invoiceNumber: 'Invoice #', date: 'Date', media: 'Media', reference: 'Reference', address: 'Address', phone: 'Mobile:', notSet: 'Not set',
   itemDescription: 'Product Name', price: 'Unit Price', qty: 'Quantity', totalLabel: 'Total Amount', totalKg: 'Total KG',
   thankYou: 'Thank you for your business', subTotal: 'Sub Total:', discount: 'Discount:', paid: 'Paid:', due: 'Due:',
-  total: 'Total:', notes: 'Notes', authorizedSign: 'Authorized Sign', hidden: 'Hidden'
+  total: 'Total:', notes: 'Notes', authorizedSign: 'Authorized Sign'
 };
 
 const banglaFallback = {
   invoice: 'ইনভয়েস', invoiceTo: 'ইনভয়েস প্রাপক:', invoiceNumber: 'ইনভয়েস নং', date: 'তারিখ', media: 'মিডিয়া', reference: 'রেফারেন্স', address: 'ঠিকানা', phone: 'মোবাইল:', notSet: 'সেট করা হয়নি',
   itemDescription: 'পণ্যের নাম', price: 'একক মূল্য', qty: 'পরিমাণ', totalLabel: 'মোট মূল্য', totalKg: 'মোট কেজি',
   thankYou: 'আপনার ব্যবসার জন্য ধন্যবাদ', subTotal: 'উপমোট:', discount: 'ছাড়:', paid: 'পরিশোধ:', due: 'বকেয়া:',
-  total: 'মোট:', notes: 'নোট', authorizedSign: 'অনুমোদিত স্বাক্ষর', hidden: 'লুকানো'
+  total: 'মোট:', notes: 'নোট', authorizedSign: 'অনুমোদিত স্বাক্ষর'
 };
 
 const paymentMethodLabels: Record<string, string> = {
@@ -146,9 +146,9 @@ export function TransactionInvoiceView({
                 return <tr key={item.id} className={index % 2 ? 'bg-slate-50' : 'bg-white'}>
                   <td className="px-2 py-2.5">{localizeProductText(item.productName, currentLocale)}</td>
                   <td className="px-2 py-2.5 text-center">{formatDecimal(item.quantity)} {localizeProductText(item.unit, currentLocale)}</td>
-                  <td className="px-2 py-2.5 text-right">{hidePrice ? copy.hidden : formatLocalizedCurrency(item.unitPrice, currentLocale)}</td>
+                  <td className="px-2 py-2.5 text-right">{hidePrice ? '' : formatLocalizedCurrency(item.unitPrice, currentLocale)}</td>
                   {showTotalKg ? <td className="px-2 py-2.5 text-right">{typeof item.totalKg === 'number' ? `${formatDecimal(item.totalKg)} ${currentLocale === 'bn' ? 'কেজি' : 'kg'}` : '—'}</td> : null}
-                  <td className="px-2 py-2.5 text-right font-semibold">{hideTotal ? copy.hidden : formatLocalizedCurrency(item.lineTotal, currentLocale)}</td>
+                  <td className="px-2 py-2.5 text-right font-semibold">{hideTotal ? '' : formatLocalizedCurrency(item.lineTotal, currentLocale)}</td>
                 </tr>;
               })}
             </tbody>
@@ -158,11 +158,12 @@ export function TransactionInvoiceView({
           <section className="mt-5 grid grid-cols-1 gap-6 text-xs sm:grid-cols-[minmax(0,1fr)_190px] sm:gap-8">
             <div className="text-slate-600"><p className="font-semibold">{copy.thankYou}</p>{notes ? <div className="mt-5"><p className="font-semibold text-slate-700">{copy.notes}</p><p className="mt-1 whitespace-pre-line">{notes}</p></div> : null}</div>
             <dl className="space-y-1.5">
-              {!hideFeedInvoiceSummary ? (
+              <div className="flex justify-between"><dt>{copy.subTotal}</dt><dd>{hideFeedInvoiceSummary ? '' : formatLocalizedCurrency(subtotal, currentLocale)}</dd></div>
+              {hasDiscount ? <div className="flex justify-between"><dt>{copy.discount}</dt><dd>{hideFeedInvoiceSummary ? '' : `-${formatLocalizedCurrency(discount, currentLocale)}`}</dd></div> : null}
+              {hasPayment ? (
                 <>
-                  <div className="flex justify-between"><dt>{copy.subTotal}</dt><dd>{formatLocalizedCurrency(subtotal, currentLocale)}</dd></div>
-                  {hasDiscount ? <div className="flex justify-between"><dt>{copy.discount}</dt><dd>-{formatLocalizedCurrency(discount, currentLocale)}</dd></div> : null}
-                  {hasPayment ? <><div className="flex justify-between"><dt>{copy.paid}</dt><dd>{formatLocalizedCurrency(paidAmount, currentLocale)}</dd></div><div className="flex justify-between"><dt>{copy.due}</dt><dd>{formatLocalizedCurrency(dueAmount, currentLocale)}</dd></div></> : null}
+                  <div className="flex justify-between"><dt>{copy.paid}</dt><dd>{hideFeedInvoiceSummary ? '' : formatLocalizedCurrency(paidAmount, currentLocale)}</dd></div>
+                  <div className="flex justify-between"><dt>{copy.due}</dt><dd>{hideFeedInvoiceSummary ? '' : formatLocalizedCurrency(dueAmount, currentLocale)}</dd></div>
                 </>
               ) : null}
               <div className="mt-3 flex justify-between bg-amber-400 px-3 py-2.5 text-sm font-bold"><dt>{copy.total}</dt><dd>{hideFeedInvoiceSummary ? '' : formatLocalizedCurrency(totalAmount, currentLocale)}</dd></div>
