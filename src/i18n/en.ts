@@ -634,6 +634,8 @@ export const en = {
     feedProductDisplay: 'Feed product display',
     hideFeedUnitPrice: 'Hide feed unit price',
     hideFeedLineTotal: 'Hide feed line total',
+    invoiceSummaryDisplay: 'Invoice summary display',
+    hideInvoiceTotal: 'Hide invoice total price',
     savingInvoice: 'Saving...',
     invoiceSavedServer: 'Invoice settings saved to the server.',
     invoiceSavedLocal: 'Invoice settings saved to this device.',

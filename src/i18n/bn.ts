@@ -633,6 +633,8 @@ export const bn = {
     feedProductDisplay: 'খাদ্যপণ্যের প্রদর্শন',
     hideFeedUnitPrice: 'খাদ্যের একক মূল্য লুকান',
     hideFeedLineTotal: 'খাদ্যের মোট মূল্য লুকান',
+    invoiceSummaryDisplay: 'ইনভয়েস সারাংশের প্রদর্শন',
+    hideInvoiceTotal: 'ইনভয়েসের মোট মূল্য লুকান',
     savingInvoice: 'সংরক্ষণ হচ্ছে...',
     invoiceSavedServer: 'ইনভয়েস সেটিংস সার্ভারে সংরক্ষিত হয়েছে।',
     invoiceSavedLocal: 'ইনভয়েস সেটিংস এই ডিভাইসে সংরক্ষিত হয়েছে।',
