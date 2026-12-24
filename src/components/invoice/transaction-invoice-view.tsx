@@ -94,6 +94,7 @@ export function TransactionInvoiceView({
   const hasDiscount = discount > 0;
   const hasPayment = paidAmount > 0 || dueAmount > 0;
   const isFeedOnlyInvoice = items.length > 0 && items.every((item) => isFeedProduct(item.productType));
+  const hideFeedInvoiceSummary = isFeedOnlyInvoice && displaySettings.hideFeedInvoiceTotal;
 
   return (
     <article className="invoice-print-area mx-auto w-full max-w-[190mm] bg-white text-slate-800">
@@ -157,10 +158,14 @@ export function TransactionInvoiceView({
           <section className="mt-5 grid grid-cols-1 gap-6 text-xs sm:grid-cols-[minmax(0,1fr)_190px] sm:gap-8">
             <div className="text-slate-600"><p className="font-semibold">{copy.thankYou}</p>{notes ? <div className="mt-5"><p className="font-semibold text-slate-700">{copy.notes}</p><p className="mt-1 whitespace-pre-line">{notes}</p></div> : null}</div>
             <dl className="space-y-1.5">
-              <div className="flex justify-between"><dt>{copy.subTotal}</dt><dd>{formatLocalizedCurrency(subtotal, currentLocale)}</dd></div>
-              {hasDiscount ? <div className="flex justify-between"><dt>{copy.discount}</dt><dd>-{formatLocalizedCurrency(discount, currentLocale)}</dd></div> : null}
-              {hasPayment ? <><div className="flex justify-between"><dt>{copy.paid}</dt><dd>{formatLocalizedCurrency(paidAmount, currentLocale)}</dd></div><div className="flex justify-between"><dt>{copy.due}</dt><dd>{formatLocalizedCurrency(dueAmount, currentLocale)}</dd></div></> : null}
-              <div className="mt-3 flex justify-between bg-amber-400 px-3 py-2.5 text-sm font-bold"><dt>{copy.total}</dt><dd>{isFeedOnlyInvoice && displaySettings.hideFeedInvoiceTotal ? '' : formatLocalizedCurrency(totalAmount, currentLocale)}</dd></div>
+              {!hideFeedInvoiceSummary ? (
+                <>
+                  <div className="flex justify-between"><dt>{copy.subTotal}</dt><dd>{formatLocalizedCurrency(subtotal, currentLocale)}</dd></div>
+                  {hasDiscount ? <div className="flex justify-between"><dt>{copy.discount}</dt><dd>-{formatLocalizedCurrency(discount, currentLocale)}</dd></div> : null}
+                  {hasPayment ? <><div className="flex justify-between"><dt>{copy.paid}</dt><dd>{formatLocalizedCurrency(paidAmount, currentLocale)}</dd></div><div className="flex justify-between"><dt>{copy.due}</dt><dd>{formatLocalizedCurrency(dueAmount, currentLocale)}</dd></div></> : null}
+                </>
+              ) : null}
+              <div className="mt-3 flex justify-between bg-amber-400 px-3 py-2.5 text-sm font-bold"><dt>{copy.total}</dt><dd>{hideFeedInvoiceSummary ? '' : formatLocalizedCurrency(totalAmount, currentLocale)}</dd></div>
               {localizedPaymentMethod ? <p className="pt-1 text-right text-[10px] text-slate-500">{localizedPaymentMethod}</p> : null}
             </dl>
           </section>
