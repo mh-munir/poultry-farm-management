@@ -160,7 +160,7 @@ export function TransactionInvoiceView({
               <div className="flex justify-between"><dt>{copy.subTotal}</dt><dd>{formatLocalizedCurrency(subtotal, currentLocale)}</dd></div>
               {hasDiscount ? <div className="flex justify-between"><dt>{copy.discount}</dt><dd>-{formatLocalizedCurrency(discount, currentLocale)}</dd></div> : null}
               {hasPayment ? <><div className="flex justify-between"><dt>{copy.paid}</dt><dd>{formatLocalizedCurrency(paidAmount, currentLocale)}</dd></div><div className="flex justify-between"><dt>{copy.due}</dt><dd>{formatLocalizedCurrency(dueAmount, currentLocale)}</dd></div></> : null}
-              <div className="mt-3 flex justify-between bg-amber-400 px-3 py-2.5 text-sm font-bold"><dt>{copy.total}</dt><dd>{isFeedOnlyInvoice && displaySettings.hideFeedInvoiceTotal ? copy.hidden : formatLocalizedCurrency(totalAmount, currentLocale)}</dd></div>
+              <div className="mt-3 flex justify-between bg-amber-400 px-3 py-2.5 text-sm font-bold"><dt>{copy.total}</dt><dd>{isFeedOnlyInvoice && displaySettings.hideFeedInvoiceTotal ? '' : formatLocalizedCurrency(totalAmount, currentLocale)}</dd></div>
               {localizedPaymentMethod ? <p className="pt-1 text-right text-[10px] text-slate-500">{localizedPaymentMethod}</p> : null}
             </dl>
           </section>
