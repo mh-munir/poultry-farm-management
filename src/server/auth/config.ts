@@ -11,6 +11,7 @@ const { compare } = bcrypt;
 const jwtUserCache = new Map<string, { name?: string | null; role?: string | null; image?: string | null; expiry: number }>();
 const JWT_USER_CACHE_TTL = 5 * 60 * 1000; // 5 minutes
 const JWT_REFRESH_INTERVAL = 5 * 60 * 1000; // Refresh JWT profile data every 5 minutes
+const SESSION_MAX_AGE = 365 * 24 * 60 * 60;
 
 export const authConfig: AuthOptions = {
   pages: {
@@ -18,11 +19,11 @@ export const authConfig: AuthOptions = {
   },
   session: {
     strategy: 'jwt',
-    maxAge: 30 * 24 * 60 * 60,
+    maxAge: SESSION_MAX_AGE,
     updateAge: 24 * 60 * 60
   },
   jwt: {
-    maxAge: 30 * 24 * 60 * 60
+    maxAge: SESSION_MAX_AGE
   },
   providers: [
     Credentials({
